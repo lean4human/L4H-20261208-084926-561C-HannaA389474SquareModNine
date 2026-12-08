@@ -24,6 +24,30 @@
           "value": "该同余刻画了整个平方级数模九的结果，只留下两个低次项 $x^2+2x^3$。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=2 and n=3 the square coefficients are 1 and 2. The first requested index is n=4, with coefficient 9.",
+        "correspondence": {
+          "conclusion": "For each such A and n there is m in ℤ with [xⁿ]A² equal to 9 times the image of m in ℚ.",
+          "correspondence": "The frozen manuscript, the recorded Chinese translation and official Target.lean agree on the substitution, normalization, existence, n > 3, and integer witness for the modulus.",
+          "definitions": "In ℚ[[x]], A has constant coefficient zero and linear coefficient one. Put H = X² + 2X³ + 2A². H has zero constant coefficient, so formal substitution is well-defined. A.subst H is A(H), and the equation is A(H) = 3A² as in FORMULA (1).",
+          "hypotheses": "The quantified series A must satisfy the normalized equation. The index n is natural and n ≥ 4.",
+          "reviewer": "site-review-u8B4pCPFAC83T1NR46vt7aRmDTV7d1XLBC7_2Lu0bzo",
+          "scope": "OEIS A389474 FORMULA (3). The distinct power congruence of FORMULA (4) has its own registration.",
+          "source_statement": "OEIS A389474 revision #11, FORMULA (3) [x^n] A(x)^2 == 0 (mod 9) for n > 3 (conjecture). FORMULA (1), OFFSET and EXAMPLE identify the series."
+        },
+        "dependencies": "FORMULA (1), OFFSET and EXAMPLE in the original source, and Mathlib formal power-series substitution in the Lean target.",
+        "domains": "A and H are rational formal power series. The index n is in ℕ and the divisibility witness m is in ℤ.",
+        "evidence": {
+          "audit_sha256": "4677b94c7abcfb90a8447a7b2e860dac58b277e6207f2a99765c76dd1e3836cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "398698203562736aa5a75daa6fa4685b45aae42cfd30bc8a7fb0e6aca2c94b6a"
+        },
+        "nonvacuity": "The target includes existence of a normalized rational solution. The pinned theorem constructs an integral solution and compares every normalized rational solution to it. The coefficient residual has diagonal −2 at degree j+1 for the j-th coefficient when j ≥ 2, which gives uniqueness over ℚ.",
+        "preparer": "site-publication-0ec4b26f4cda8b331c4ce244ec0e6ec91fa1ddf5",
+        "reviewer": "site-review-u8B4pCPFAC83T1NR46vt7aRmDTV7d1XLBC7_2Lu0bzo",
+        "source_sha256": "4622373e236ac10890ab5144189162ad67900a420ea5c9be15829eaa326d39fa",
+        "target_digest": "ecb086995a81a75c46ee628bc5e36d848b74736e413e952fb68deb8921d738fc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0ec4b26f4cda8b331c4ce244ec0e6ec91fa1ddf5",
         "sha256": "4622373e236ac10890ab5144189162ad67900a420ea5c9be15829eaa326d39fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ecb086995a81a75c46ee628bc5e36d848b74736e413e952fb68deb8921d738fc"
     }
   }
