@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=2 and n=3 the square coefficients are 1 and 2. The first requested index is n=4, with coefficient 9.",
+      "clause": "normalized-series-and-equation",
+      "conclusion": "The substitution equation holds as a formal power-series identity.",
+      "definitions": "In ℚ[[x]], A has constant coefficient zero and linear coefficient one. Put H = X² + 2X³ + 2A². H has zero constant coefficient, so formal substitution is well-defined. A.subst H is A(H), and the equation is A(H) = 3A² as in FORMULA (1).",
+      "dependencies": "FORMULA (1), OFFSET and EXAMPLE in the original source, and Mathlib formal power-series substitution in the Lean target.",
+      "hypotheses": "The quantified series A must satisfy the normalized equation. The index n is natural and n ≥ 4.",
+      "nonvacuity": "The target includes existence of a normalized rational solution. The pinned theorem constructs an integral solution and compares every normalized rational solution to it. The coefficient residual has diagonal −2 at degree j+1 for the j-th coefficient when j ≥ 2, which gives uniqueness over ℚ.",
+      "quantifiers": "The equation and the two coefficient constraints define a predicate on each A in ℚ[[x]].",
+      "scope_and_credit": "OEIS A389474 FORMULA (3). The distinct power congruence of FORMULA (4) has its own registration. Paul D. Hanna added conjecture (3) in OEIS A389474 revision #2 on October 25, 2025 at 00:28:00 EDT. Revision #11 of October 26, 2025 retains the conjecture. Loning deposited the TrureTuring formalization on November 5, 2026. The pinned result is recorded in Blueprint Theorem 1.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 and n=3 the square coefficients are 1 and 2. The first requested index is n=4, with coefficient 9.",
+      "clause": "existence-and-modulo-nine",
+      "conclusion": "For each such A and n there is m in ℤ with [xⁿ]A² equal to 9 times the image of m in ℚ.",
+      "definitions": "In ℚ[[x]], A has constant coefficient zero and linear coefficient one. Put H = X² + 2X³ + 2A². H has zero constant coefficient, so formal substitution is well-defined. A.subst H is A(H), and the equation is A(H) = 3A² as in FORMULA (1).",
+      "dependencies": "FORMULA (1), OFFSET and EXAMPLE in the original source, and Mathlib formal power-series substitution in the Lean target.",
+      "hypotheses": "The quantified series A must satisfy the normalized equation. The index n is natural and n ≥ 4.",
+      "nonvacuity": "The target includes existence of a normalized rational solution. The pinned theorem constructs an integral solution and compares every normalized rational solution to it. The coefficient residual has diagonal −2 at degree j+1 for the j-th coefficient when j ≥ 2, which gives uniqueness over ℚ.",
+      "quantifiers": "There exists a normalized A. For every normalized A and all n ≥ 4 there exists an integer m that may depend on A and n.",
+      "scope_and_credit": "OEIS A389474 FORMULA (3). The distinct power congruence of FORMULA (4) has its own registration. Paul D. Hanna added conjecture (3) in OEIS A389474 revision #2 on October 25, 2025 at 00:28:00 EDT. Revision #11 of October 26, 2025 retains the conjecture. Loning deposited the TrureTuring formalization on November 5, 2026. The pinned result is recorded in Blueprint Theorem 1.4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "398698203562736aa5a75daa6fa4685b45aae42cfd30bc8a7fb0e6aca2c94b6a",
+  "repository": "lean4human/L4H-20261208-084926-561C-HannaA389474SquareModNine",
+  "reviewer_operation": "site-review-u8B4pCPFAC83T1NR46vt7aRmDTV7d1XLBC7_2Lu0bzo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "FORMULA (3) gives the complete single-index conjecture for the series of FORMULA (1). OFFSET and EXAMPLE fix the initial normalization. Existence and uniqueness of the normalized series justify the use of all normalized rational solutions. An integral witness for [xⁿ]A² = 9m expresses the original congruence for every n > 3.",
+  "source_digest": "4622373e236ac10890ab5144189162ad67900a420ea5c9be15829eaa326d39fa",
+  "target_id": "proposition"
+}
