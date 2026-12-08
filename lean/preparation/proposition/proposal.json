@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The ordinary generating series $A(x)=\\sum_{j\\ge 1}a(j)x^j$ has $A(0)=0$ and $[x]A(x)=1$. Its defining identity is $A\\bigl(x^2+2x^3+2A(x)^2\\bigr)=3A(x)^2$ as an equality of formal power series.",
+      "id": "normalized-series-and-equation",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    A.subst (X ^ 2 + 2 * X ^ 3 + 2 * A ^ 2) = 3 * A ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the normalized generating equation has a solution in $\\mathbb{Q}[[x]]$ and that, for every such solution $A(x)$ and every natural number $n>3$, $[x^n]A(x)^2$ is an integer multiple of $9$. Equivalently, for each such solution and index there is an integer $m\\in\\mathbb{Z}$ with $[x^n]A(x)^2=9m$.",
+      "id": "existence-and-modulo-nine",
+      "lean_fragment": "  (∃ A : PowerSeries ℚ, HannaA389474.IsGF A) ∧\n    ∀ (A : PowerSeries ℚ), HannaA389474.IsGF A →\n      ∀ (n : ℕ), 3 < n →\n        ∃ m : ℤ, coeff n (A ^ 2) = (9 : ℚ) * (m : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ec4b26f4cda8b331c4ce244ec0e6ec91fa1ddf5",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts existence for the normalized equation and captures the integral multiple of nine at every index above three for every normalized solution.",
+      "credit": "Paul D. Hanna added conjecture (3) in OEIS A389474 revision #2 on October 25, 2025 at 00:28:00 EDT. Revision #11 of October 26, 2025 retains the conjecture. Loning deposited the TrureTuring formalization on November 5, 2026. The pinned result is recorded in Blueprint Theorem 1.4.",
+      "motivation": "The generating equation forces the reduction of the full square series modulo nine to be X² + 2X³.",
+      "statement": "Prove that the normalized generating equation has a solution in $\\mathbb{Q}[[x]]$ and that, for every such solution $A(x)$ and every natural number $n>3$, $[x^n]A(x)^2$ is an integer multiple of $9$. Equivalently, for each such solution and index there is an integer $m\\in\\mathbb{Z}$ with $[x^n]A(x)^2=9m$.",
+      "title": "Hanna's OEIS A389474 conjecture (3) on square coefficients modulo nine"
+    },
+    "zh": {
+      "contribution": "目标包含归一化方程的存在性，并要求对每个归一化解和每个大于三的次数，平方系数均为九的整数倍。",
+      "credit": "Paul D. Hanna 于 2025 年 10 月 25 日美东夏令时 00:28:00 在 OEIS A389474 第 2 版加入猜想 (3)，第 11 版保留该猜想。Loning 于 2026 年 11 月 5 日存入 TrureTuring 的 Lean 形式化，固定 Blueprint 定理 1.4 登记了该结论。",
+      "motivation": "生成方程决定了平方级数模九只留下 X² 和 2X³ 两项。",
+      "statement": "证明归一化生成方程在 $\\mathbb{Q}[[x]]$ 中有解，并且对每个这样的解 $A(x)$ 和每个自然数 $n>3$，系数 $[x^n]A(x)^2$ 都是 $9$ 的整数倍。等价地，对每个这样的解和指标都存在整数 $m\\in\\mathbb{Z}$，使得 $[x^n]A(x)^2=9m$。",
+      "title": "Hanna 的 OEIS A389474 猜想 (3)：平方系数模九"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084926-561C-HannaA389474SquareModNine",
+  "review_scope": {
+    "boundary_cases": "At n=2 and n=3 the square coefficients are 1 and 2. The first requested index is n=4, with coefficient 9.",
+    "correspondence": {
+      "conclusion": "For each such A and n there is m in ℤ with [xⁿ]A² equal to 9 times the image of m in ℚ.",
+      "correspondence": "The frozen manuscript, the recorded Chinese translation and official Target.lean agree on the substitution, normalization, existence, n > 3, and integer witness for the modulus.",
+      "definitions": "In ℚ[[x]], A has constant coefficient zero and linear coefficient one. Put H = X² + 2X³ + 2A². H has zero constant coefficient, so formal substitution is well-defined. A.subst H is A(H), and the equation is A(H) = 3A² as in FORMULA (1).",
+      "hypotheses": "The quantified series A must satisfy the normalized equation. The index n is natural and n ≥ 4.",
+      "reviewer": "site-review-u8B4pCPFAC83T1NR46vt7aRmDTV7d1XLBC7_2Lu0bzo",
+      "scope": "OEIS A389474 FORMULA (3). The distinct power congruence of FORMULA (4) has its own registration.",
+      "source_statement": "OEIS A389474 revision #11, FORMULA (3) [x^n] A(x)^2 == 0 (mod 9) for n > 3 (conjecture). FORMULA (1), OFFSET and EXAMPLE identify the series."
+    },
+    "dependencies": "FORMULA (1), OFFSET and EXAMPLE in the original source, and Mathlib formal power-series substitution in the Lean target.",
+    "domains": "A and H are rational formal power series. The index n is in ℕ and the divisibility witness m is in ℤ.",
+    "nonvacuity": "The target includes existence of a normalized rational solution. The pinned theorem constructs an integral solution and compares every normalized rational solution to it. The coefficient residual has diagonal −2 at degree j+1 for the j-th coefficient when j ≥ 2, which gives uniqueness over ℚ.",
+    "preparer": "site-publication-0ec4b26f4cda8b331c4ce244ec0e6ec91fa1ddf5",
+    "reviewer": "site-review-u8B4pCPFAC83T1NR46vt7aRmDTV7d1XLBC7_2Lu0bzo",
+    "source_sha256": "4622373e236ac10890ab5144189162ad67900a420ea5c9be15829eaa326d39fa",
+    "target_digest": "ecb086995a81a75c46ee628bc5e36d848b74736e413e952fb68deb8921d738fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A389474, rev. #11 (26 October 2025), FORMULA (3). FORMULA (1), OFFSET and EXAMPLE specify the generating series.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed FORMULA (3) in OEIS revision #2 on 25 October 2025 (EDT). Loning deposited the TrureTuring Lean formalization on 5 November 2026. The cited fixed theorem constructs a solution over the integers, identifies every normalized rational solution with its image, and proves divisibility by nine in every degree above three.",
+    "revision": "0ec4b26f4cda8b331c4ce244ec0e6ec91fa1ddf5",
+    "sha256": "4622373e236ac10890ab5144189162ad67900a420ea5c9be15829eaa326d39fa"
+  },
+  "source_digest": "4622373e236ac10890ab5144189162ad67900a420ea5c9be15829eaa326d39fa",
+  "sources": {
+    "README.md": {
+      "sha256": "4622373e236ac10890ab5144189162ad67900a420ea5c9be15829eaa326d39fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- The normalized generating equation for OEIS A389474. -/\ndef HannaA389474.IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    A.subst (X ^ 2 + 2 * X ^ 3 + 2 * A ^ 2) = 3 * A ^ 2\n\n/-- Hanna's A389474, FORMULA (3), including existence of the normalized series. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, HannaA389474.IsGF A) ∧\n    ∀ (A : PowerSeries ℚ), HannaA389474.IsGF A →\n      ∀ (n : ℕ), 3 < n →\n        ∃ m : ℤ, coeff n (A ^ 2) = (9 : ℚ) * (m : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "ecb086995a81a75c46ee628bc5e36d848b74736e413e952fb68deb8921d738fc"
+  },
+  "target_id": "proposition"
+}
